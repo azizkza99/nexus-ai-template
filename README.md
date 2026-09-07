@@ -1,42 +1,47 @@
-# Nexus-AI
+# Nexus-AI — Bilingual Automation SaaS Concept
 
-Nexus-AI is an Arabic-first, bilingual interface concept for an AI-enabled automation SaaS product. It demonstrates product positioning, illustrative plan architecture, an accessible dashboard demo, and a browser-only scope planner.
+An Arabic-first, bilingual frontend concept for an AI-enabled automation product, including transparent product positioning, an accessible sample dashboard, and a browser-only scope planner.
 
-This repository is intentionally a frontend concept. It does **not** include authentication, a database, payments, customer data, or a working automation engine. Demo metrics and activities are labeled sample data throughout the interface.
+## Overview
 
-## What works
+Nexus-AI demonstrates a complete marketing-to-product narrative while clearly separating functional frontend interactions from future backend capabilities. Demo metrics and activities are labeled as sample data.
 
-- Arabic and English content with synchronized RTL/LTR direction
-- Persisted language preference in local browser storage
-- Responsive marketing interface and sample dashboard
-- Keyboard-accessible navigation, dialog, FAQ, and focus states
-- Browser-only scope summary with no personal data collection
-- Reduced-motion support and semantic page structure
+## Tech Stack
 
-## Technology
-
-- React 18
+- React 18 and JavaScript
 - Vite 8
 - Tailwind CSS 3
-- ESLint 9
+- ESLint 10
 
-## Run locally
+## Key Features
+
+- Synchronized Arabic/English content with RTL/LTR switching
+- Responsive marketing interface and sample dashboard
+- Keyboard-accessible navigation, dialog, FAQ, and focus states
+- Browser-only automation scope summary
+- Persisted language preference in local browser storage
+- Reduced-motion support and semantic page structure
+- No authentication, payments, database, or personal-data submission
+
+## Setup
 
 ```bash
-npm install
+git clone https://github.com/azizkza99/nexus-ai-template.git
+cd nexus-ai-template
+npm ci
 npm run dev
 ```
 
-Quality checks:
+## Quality Checks
 
 ```bash
 npm run check
 npm audit
 ```
 
-## Product boundary
+## Product Boundary
 
-Before turning this concept into a commercial service, define the target user and workflows, approve pricing and terms, design data and permissions, implement authentication and backend services, connect real integrations, add observability, and complete security and accessibility testing.
+This is a frontend portfolio concept. A production release would require authentication, data and permission models, backend automation services, real integrations, observability, legal terms, and security testing.
 
 ## License
 
