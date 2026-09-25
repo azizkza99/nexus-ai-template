@@ -23,6 +23,13 @@ Nexus-AI demonstrates a complete marketing-to-product narrative while clearly se
 - Reduced-motion support and semantic page structure
 - No authentication, payments, database, or personal-data submission
 
+## Project Structure
+
+- `src/App.jsx` assembles the landing page and controls language preference.
+- `src/translations.js` contains the Arabic and English interface copy.
+- `src/components/Dashboard.jsx` presents sample activity and metrics.
+- `src/components/Contact.jsx` builds a local planning summary; nothing is submitted.
+
 ## Setup
 
 ```bash
