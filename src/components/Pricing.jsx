@@ -1,64 +1,74 @@
 import { t } from '../translations'
+import SectionHeading from './SectionHeading'
+
+// Plan scope is drawn as a growing chain of nodes: one, two, then three linked steps.
+function ScopeChain({ size, highlight }) {
+  return (
+    <svg viewBox="0 0 120 16" className="h-4 w-28 rtl:-scale-x-100" aria-hidden="true">
+      <line x1="8" y1="8" x2="112" y2="8" stroke="#B9C3CF" strokeWidth="1.5" strokeDasharray="3 4" />
+      {[8, 60, 112].map((cx, index) => (
+        <circle
+          key={cx}
+          cx={cx}
+          cy="8"
+          r="5.5"
+          fill={index < size ? (highlight ? '#1F4BFF' : '#0E1A2B') : '#F7F9FB'}
+          stroke={index < size ? 'none' : '#B9C3CF'}
+          strokeWidth="1.5"
+        />
+      ))}
+    </svg>
+  )
+}
 
 export default function Pricing({ lang }) {
   const currentText = t[lang].pricing
 
   return (
-    <section id="pricing" className="scroll-mt-20 border-t border-slate-900 bg-slate-950 px-4 py-24 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="text-xs sm:text-sm font-semibold text-indigo-400 tracking-wider uppercase">
-            {currentText.tag}
-          </h2>
-          <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            {currentText.title}
-          </h3>
-          <p className="text-slate-400 text-sm sm:text-base">
-            {currentText.desc}
-          </p>
-        </div>
+    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 border-t border-line bg-paper px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading id="pricing-title" label={currentText.tag} title={currentText.title} desc={currentText.desc} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {currentText.plans.map((plan) => (
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {currentText.plans.map((plan, index) => (
             <article
               key={plan.name}
-              className={`p-8 rounded-3xl flex flex-col justify-between border relative backdrop-blur-xl ${
-                plan.popular 
-                  ? 'bg-gradient-to-b from-indigo-950/60 to-slate-900/60 border-indigo-500/50 shadow-xl shadow-indigo-500/10' 
-                  : 'bg-slate-900/40 border-slate-800'
+              className={`relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
+                plan.popular ? 'border-cobalt bg-white shadow-node' : 'border-line bg-fog/50'
               }`}
             >
-              {plan.popular ? (
-                <span className="absolute -top-3 start-8 rounded-full bg-indigo-600 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {currentText.badge}
-                </span>
-              ) : null}
-
-              <div className="space-y-6">
-                <div>
-                  <h4 className="text-lg font-bold text-white" dir="ltr">{plan.name}</h4>
-                  <p className="text-slate-400 text-xs mt-1">{plan.desc}</p>
-                </div>
-
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-white sm:text-4xl">{plan.price}</span>
-                </div>
-
-                <ul className="space-y-3 pt-4 border-t border-slate-800/80">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-sm text-slate-300">
-                      <span className="text-indigo-400" aria-hidden="true">✓</span>{' '}
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex items-center justify-between gap-4">
+                <ScopeChain size={index + 1} highlight={plan.popular} />
+                {plan.popular ? (
+                  <span className="rounded-full bg-cobalt-wash px-3 py-1 text-xs font-medium text-cobalt-deep">
+                    {currentText.badge}
+                  </span>
+                ) : null}
               </div>
 
-              <a href="#planner" className={`mt-8 block w-full rounded-xl py-3.5 text-center text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 ${
-                plan.popular 
-                  ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25' 
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-              }`}>
+              <h3 className="mt-8 text-xl font-semibold text-ink" dir="ltr">
+                <bdi>{plan.name}</bdi>
+              </h3>
+              <p className="mt-2 text-sm leading-7 text-muted">{plan.desc}</p>
+              <p className="mt-6 border-b border-line pb-6 text-3xl font-light text-ink">{plan.price}</p>
+
+              <ul className="mt-6 flex-1 space-y-3.5">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm text-ink">
+                    <svg viewBox="0 0 12 12" className="mt-1 h-3 w-3 shrink-0 text-cobalt" aria-hidden="true">
+                      <path d="M2 6.5 4.8 9 10 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#planner"
+                className={`mt-9 block rounded-lg py-3 text-center text-sm font-medium transition-colors ${
+                  plan.popular ? 'bg-ink text-white hover:bg-cobalt-deep' : 'border border-line bg-white text-ink hover:border-ink'
+                }`}
+              >
                 {currentText.btn}
               </a>
             </article>

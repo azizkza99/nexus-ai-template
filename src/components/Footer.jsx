@@ -1,22 +1,30 @@
 import { t } from '../translations'
+import BrandMark from './BrandMark'
 
 export default function Footer({ lang }) {
   const currentText = t[lang].footer
 
   return (
-    <footer className="border-t border-slate-900 bg-slate-950 px-4 py-12 text-center sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-4">
-        <div className="flex items-center justify-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
-            N
+    <footer className="border-t border-line bg-ink px-4 py-14 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-sm">
+          <div className="flex items-center gap-2.5">
+            <BrandMark className="h-8 w-8 rounded-lg ring-1 ring-white/15" />
+            <span className="text-lg font-semibold" dir="ltr">Nexus-AI</span>
           </div>
-          <span className="text-lg font-extrabold text-white">
-            Nexus<span className="text-indigo-400">-AI</span>
-          </span>
+          <p className="mt-4 text-sm leading-7 text-white/70">{currentText.desc}</p>
         </div>
-        <p className="text-slate-400 text-xs">{currentText.desc}</p>
-        <p className="text-xs font-semibold text-indigo-400">{currentText.trust}</p>
-        <p className="text-slate-600 text-xs">{currentText.rights}</p>
+        <div className="space-y-3 text-sm md:text-end">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-white/85 md:justify-end">
+            {currentText.trust.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-white/55" dir="ltr">{currentText.rights}</p>
+        </div>
       </div>
     </footer>
   )

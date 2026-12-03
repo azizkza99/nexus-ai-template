@@ -23,13 +23,27 @@ export const t = {
       desc: 'Nexus-AI نموذج واجهة تفاعلي يختبر رحلة منتج أتمتة: من الرسالة والتسعير إلى لوحة البيانات. لا توجد حسابات أو مدفوعات أو تكاملات خلفية في هذا الإصدار.',
       ctaPrimary: 'استكشف لوحة العرض',
       ctaSecondary: 'راجع مكوّنات الواجهة',
-      trust: 'عرض أمامي محلي · لا يجمع بيانات · لا ينفّذ أتمتة حقيقية',
+      trust: ['عرض أمامي محلي', 'لا يجمع بيانات', 'لا ينفّذ أتمتة حقيقية'],
+      flow: {
+        title: 'مسار اعتماد طلب شراء',
+        run: 'أعد التشغيل',
+        running: 'قيد التشغيل',
+        done: 'اكتمل التشغيل',
+        note: 'محاكاة داخل المتصفح، لا يُنفّذ أي إجراء حقيقي.',
+        step: 'الخطوة {n} من {total}',
+        nodes: [
+          { kind: 'مشغّل', title: 'طلب شراء جديد', meta: 'نموذج داخلي' },
+          { kind: 'شرط', title: 'موافقة المدير', meta: 'إن رُفض يعود إلى المقدّم' },
+          { kind: 'إجراء', title: 'تسجيل الطلب في ERP', meta: 'ينشئ أمر شراء' },
+          { kind: 'إشعار', title: 'إبلاغ المورد', meta: 'بريد وواتساب' },
+        ],
+      },
     },
     stats: [
-      { value: '02', label: 'العربية والإنجليزية' },
-      { value: 'RTL/LTR', label: 'اتجاه متزامن بالكامل' },
-      { value: 'LOCAL', label: 'بيانات العرض داخل المتصفح' },
-      { value: '0', label: 'حسابات أو مدفوعات حقيقية' },
+      { label: 'اللغات', value: 'العربية والإنجليزية' },
+      { label: 'الاتجاه', value: 'من اليمين ومن اليسار بتزامن كامل' },
+      { label: 'البيانات', value: 'تبقى داخل المتصفح' },
+      { label: 'الحسابات والمدفوعات', value: 'لا توجد' },
     ],
     features: {
       tag: 'مكوّنات الواجهة',
@@ -162,7 +176,7 @@ export const t = {
     },
     footer: {
       desc: 'تصوّر Frontend ثنائي اللغة لمنصة أتمتة مستقبلية.',
-      trust: 'لا حسابات · لا مدفوعات · لا إرسال بيانات',
+      trust: ['لا حسابات', 'لا مدفوعات', 'لا إرسال بيانات'],
       rights: '© 2026 Nexus-AI UI Concept. MIT License.',
     },
     demo: {
@@ -178,7 +192,7 @@ export const t = {
       close: 'إغلاق',
     },
     dashboard: {
-      eyebrow: 'بيانات نموذجية · Demo Data',
+      eyebrow: 'بيانات نموذجية للعرض',
       title: 'لوحة عمليات Nexus-AI',
       subtitle: 'تصوّر واجهة يوضح كيف يمكن متابعة مسارات أتمتة مستقبلية.',
       back: 'العودة إلى الموقع',
@@ -223,13 +237,27 @@ export const t = {
       desc: 'Nexus-AI is an interactive interface concept that tests an automation product journey—from positioning and plan architecture to a dashboard. This version has no accounts, payments, integrations, or backend.',
       ctaPrimary: 'Explore dashboard demo',
       ctaSecondary: 'Review interface system',
-      trust: 'Local frontend demo · No data collection · No real automation',
+      trust: ['Local frontend demo', 'No data collection', 'No real automation'],
+      flow: {
+        title: 'Purchase request approval',
+        run: 'Run again',
+        running: 'Running',
+        done: 'Run complete',
+        note: 'Simulated in your browser. Nothing is executed.',
+        step: 'Step {n} of {total}',
+        nodes: [
+          { kind: 'Trigger', title: 'New purchase request', meta: 'Internal form' },
+          { kind: 'Condition', title: 'Manager approval', meta: 'Rejected requests go back to the requester' },
+          { kind: 'Action', title: 'Record it in the ERP', meta: 'Creates a purchase order' },
+          { kind: 'Notify', title: 'Tell the supplier', meta: 'Email and WhatsApp' },
+        ],
+      },
     },
     stats: [
-      { value: '02', label: 'Arabic and English' },
-      { value: 'RTL/LTR', label: 'Synchronized direction' },
-      { value: 'LOCAL', label: 'Browser-only demo data' },
-      { value: '0', label: 'Real accounts or payments' },
+      { label: 'Languages', value: 'Arabic and English' },
+      { label: 'Direction', value: 'RTL and LTR, fully in sync' },
+      { label: 'Data', value: 'Stays in your browser' },
+      { label: 'Accounts and payments', value: 'None' },
     ],
     features: {
       tag: 'Interface system',
@@ -362,7 +390,7 @@ export const t = {
     },
     footer: {
       desc: 'A bilingual frontend concept for a future automation platform.',
-      trust: 'No accounts · No payments · No data submission',
+      trust: ['No accounts', 'No payments', 'No data submission'],
       rights: '© 2026 Nexus-AI UI Concept. MIT License.',
     },
     demo: {
@@ -378,7 +406,7 @@ export const t = {
       close: 'Close',
     },
     dashboard: {
-      eyebrow: 'SAMPLE DATA · LOCAL DEMO',
+      eyebrow: 'Sample data for the demo',
       title: 'Nexus-AI Operations Dashboard',
       subtitle: 'An interface concept for monitoring future automation workflows.',
       back: 'Back to landing page',
