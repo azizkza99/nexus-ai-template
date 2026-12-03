@@ -57,7 +57,7 @@ export default function DemoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+      className="dialog-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -68,26 +68,27 @@ export default function DemoModal({
         aria-modal="true"
         aria-labelledby="demo-title"
         aria-describedby="demo-description"
-        className="relative w-full max-w-lg space-y-6 rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl sm:p-8"
+        className="dialog-panel relative w-full max-w-lg space-y-6 rounded-2xl border border-line bg-paper p-6 shadow-2xl sm:p-8"
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-400">
+          <p className="flex items-center gap-2 text-sm font-medium text-cobalt">
+            <span className="h-2 w-2 rounded-[3px] border-2 border-cobalt" aria-hidden="true" />
             {currentText.eyebrow}
           </p>
-          <h2 id="demo-title" className="mt-3 text-2xl font-extrabold text-white">
+          <h2 id="demo-title" className="mt-3 text-2xl font-semibold text-ink">
             {currentText.title}
           </h2>
-          <p id="demo-description" className="mt-3 text-sm leading-7 text-slate-400">
+          <p id="demo-description" className="mt-3 text-sm leading-7 text-muted">
             {currentText.subtitle}
           </p>
         </div>
 
-        <ul className="space-y-3 border-y border-slate-800 py-5">
+        <ul className="space-y-3 border-y border-line py-5">
           {currentText.bullets.map((bullet) => (
-            <li key={bullet} className="flex gap-3 text-sm text-slate-300">
-              <span className="mt-0.5 text-indigo-400" aria-hidden="true">
-                ✓
-              </span>
+            <li key={bullet} className="flex gap-3 text-sm text-ink">
+              <svg viewBox="0 0 12 12" className="mt-1.5 h-3 w-3 shrink-0 text-cobalt" aria-hidden="true">
+                <path d="M2 6.5 4.8 9 10 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               <span>{bullet}</span>
             </li>
           ))}
@@ -97,7 +98,7 @@ export default function DemoModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className="flex-1 rounded-lg border border-line bg-white px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
           >
             {currentText.close}
           </button>
@@ -105,7 +106,7 @@ export default function DemoModal({
             ref={primaryButtonRef}
             type="button"
             onClick={onOpenDashboard}
-            className="flex-1 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+            className="flex-1 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-cobalt-deep"
           >
             {currentText.open}
           </button>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { t } from '../translations'
+import BrandMark from './BrandMark'
 
 export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -14,30 +15,28 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
   const closeMenu = () => setMobileMenuOpen(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-900 bg-slate-950/85 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-fog/80 backdrop-blur-xl">
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
       >
         <a
           href="#top"
-          className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          className="flex items-center gap-2.5 rounded-lg"
           onClick={closeMenu}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-lg font-bold text-white shadow-lg shadow-indigo-500/20">
-            N
-          </span>
-          <span className="text-xl font-extrabold tracking-tight text-white" dir="ltr">
-            Nexus<span className="text-indigo-400">-AI</span>
+          <BrandMark />
+          <span className="text-lg font-semibold tracking-tight text-ink" dir="ltr">
+            Nexus-AI
           </span>
         </a>
 
-        <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex">
+        <div className="hidden items-center gap-8 text-sm text-muted lg:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className="rounded-md transition-colors hover:text-ink"
             >
               {link.label}
             </a>
@@ -49,7 +48,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
             type="button"
             onClick={onToggleLang}
             aria-label={currentText.languageLabel}
-            className="rounded-xl px-3 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-cobalt transition-colors hover:bg-cobalt-wash"
             dir="ltr"
           >
             {currentText.langBtn}
@@ -57,7 +56,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
           <button
             type="button"
             onClick={onOpenDemo}
-            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+            className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cobalt-deep"
           >
             {currentText.dashboard}
           </button>
@@ -68,7 +67,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
             type="button"
             onClick={onToggleLang}
             aria-label={currentText.languageLabel}
-            className="rounded-lg px-3 py-2 text-xs font-semibold text-indigo-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-cobalt"
             dir="ltr"
           >
             {currentText.langBtn}
@@ -79,11 +78,17 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? currentText.closeMenu : currentText.openMenu}
-            className="rounded-lg p-2 text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className="rounded-lg p-2 text-ink"
           >
-            <span aria-hidden="true" className="text-xl">
-              {mobileMenuOpen ? '×' : '☰'}
-            </span>
+            <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+              <path
+                d={mobileMenuOpen ? 'M5 5l10 10M15 5 5 15' : 'M3 6h14M3 10h14M3 14h14'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              />
+            </svg>
           </button>
         </div>
       </nav>
@@ -91,7 +96,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
       {mobileMenuOpen ? (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-900 bg-slate-950 px-4 py-4 md:hidden"
+          className="border-t border-line bg-paper px-4 py-4 md:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2">
             {links.map((link) => (
@@ -99,7 +104,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                className="rounded-lg px-4 py-3 text-sm text-ink transition-colors hover:bg-fog"
               >
                 {link.label}
               </a>
@@ -110,7 +115,7 @@ export default function Navbar({ onOpenDemo, lang, onToggleLang }) {
                 closeMenu()
                 onOpenDemo()
               }}
-              className="mt-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+              className="mt-2 rounded-lg bg-ink px-4 py-3 text-sm font-medium text-white"
             >
               {currentText.dashboard}
             </button>

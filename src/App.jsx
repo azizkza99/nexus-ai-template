@@ -67,7 +67,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-fog text-ink">
       <a className="skip-link" href="#main-content">
         {lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}
       </a>
